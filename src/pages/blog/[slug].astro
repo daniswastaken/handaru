@@ -17,6 +17,20 @@ if (!post) {
     return Astro.redirect("/404");
 }
 
+// Unique meta description per post: first prose paragraph, markdown stripped
+const rawBody = (post.body ?? "").replace(/^---\n[\s\S]*?\n---\n?/, "");
+const firstParagraph =
+    rawBody
+        .split("\n")
+        .map((l: string) => l.trim())
+        .find((l: string) => l && !l.startsWith("#") && !l.startsWith("![")) ?? "";
+const excerpt = firstParagraph
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`>~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+const description = excerpt.length > 155 ? excerpt.slice(0, 152).trimEnd() + "…" : excerpt;
+
 const { Content } = await render(post);
 const { title, date, duration } = post.data;
 const formattedDate = date.toLocaleDateString("en-US", {
@@ -26,7 +40,7 @@ const formattedDate = date.toLocaleDateString("en-US", {
 });
 ---
 
-<Layout title={`${title} - Handaru`}>
+<Layout title={`${title} - Handaru`} description={description}>
     <main class="max-w-65ch mx-auto px-6 pt-24 pb-20">
         <header class="mb-10">
             <h1 class="text-4xl font-bold mb-2 tracking-tight">{title}</h1>
