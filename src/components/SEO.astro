@@ -7,6 +7,7 @@ export interface Props {
   image?: string;
   canonicalUrl?: string;
   type?: string;
+  noindex?: boolean;
 }
 
 const siteUrl = Astro.site ? Astro.site.href : 'https://handaru.dev/';
@@ -19,6 +20,7 @@ const {
   image = defaultOgImage.src,
   canonicalUrl = defaultCanonical,
   type = "website",
+  noindex = false,
 } = Astro.props;
 
 const ogImage = new URL(image, siteUrl).href;
@@ -58,7 +60,8 @@ const schema = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="keywords" content="handaru, handaru daniswara, handaru daniswara al fatih, danis, danis handaru, daniswastaken, software engineer, researcher" />
-<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex" />}
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.svg" />
@@ -67,7 +70,7 @@ const schema = {
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonicalUrl} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
@@ -75,7 +78,7 @@ const schema = {
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalUrl} />
+{!noindex && <meta property="twitter:url" content={canonicalUrl} />}
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={ogImage} />

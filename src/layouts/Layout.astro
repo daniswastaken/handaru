@@ -11,9 +11,10 @@ interface Props {
     image?: string;
     mainClass?: string;
     bodyClass?: string;
+    noindex?: boolean;
 }
 
-const { title, description, image, mainClass = "flex-1", bodyClass = "min-h-screen" } = Astro.props;
+const { title, description, image, mainClass = "flex-1", bodyClass = "min-h-screen", noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +24,7 @@ const { title, description, image, mainClass = "flex-1", bodyClass = "min-h-scre
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
-        <SEO title={title} description={description} image={image} />
+        <SEO title={title} description={description} image={image} noindex={noindex} />
         <ClientRouter />
         <style is:inline>
             /* Truly global scrollbar hiding */

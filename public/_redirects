@@ -1,3 +1,9 @@
 # Legacy URLs removed from the site
 /periodic /projects/ 301
 /periodic/ /projects/ 301
+/paper /papers/ 301
+/paper/ /papers/ 301
+/blog/state-of-the-art-1b /blog/ 301
+/blog/state-of-the-art-1b/ /blog/ 301
+/blog/state-of-the-art-2b /blog/ 301
+/blog/state-of-the-art-2b/ /blog/ 301

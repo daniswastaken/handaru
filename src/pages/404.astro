@@ -6,7 +6,7 @@ import * as content from "../contents/404.md";
 const { title, message } = content.frontmatter;
 ---
 
-<Layout title="Handaru" mainClass="flex-none" bodyClass="h-auto">
+<Layout title="Handaru" mainClass="flex-none" bodyClass="h-auto" noindex={true}>
     <NotFound title={title} message={message} client:load />
 </Layout>
 
