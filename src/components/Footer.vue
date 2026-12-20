@@ -3,7 +3,7 @@ const currentYear = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="w-full mt-32 mb-10 flex justify-center text-[#8b8b8b] text-sm font-sans">
+  <footer class="w-full mt-42 mb-10 flex justify-center text-[#8b8b8b] text-sm font-sans">
     <div class="flex flex-col items-center gap-4">
       <div class="flex items-center gap-6 text-xl">
         <a href="https://twitter.com/daniswastaken" target="_blank" rel="noopener noreferrer" class="i-ph-twitter-logo hover:text-white transition-colors" title="Twitter" aria-label="Twitter"></a>

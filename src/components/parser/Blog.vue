@@ -46,7 +46,7 @@ function slug(name: string) {
                 (a, b) => Number(b) - Number(a),
             )"
             :key="year"
-            class="mb-10"
+            class="mb-10 last:mb-0"
         >
             <div
                 :id="slug(year)"
@@ -85,7 +85,7 @@ function slug(name: string) {
                 </div>
             </div>
 
-            <div class="flex flex-col items-center md:items-start gap-1 py-2 mb-8 mx-auto w-fit">
+            <div class="flex flex-col items-center md:items-start gap-1 py-2 mx-auto w-fit">
                 <a
                     v-for="post in filteredGroups[year]"
                     :key="post.url"

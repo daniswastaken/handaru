@@ -50,7 +50,7 @@ function slug(name: string) {
             </div>
             <hr class="w-50px mx-auto my-8 border-t border-0 border-hex-888 op30" />
         </div>
-        <div v-for="key in Object.keys(projects)" :key="key" class="mb-10">
+        <div v-for="key in Object.keys(projects)" :key="key" class="mb-10 last:mb-0">
             <div
                 :id="slug(key)"
                 select-none
@@ -93,7 +93,7 @@ function slug(name: string) {
                 </span>
             </div>
             <div
-                class="project-grid py-2 mb-8 mx-auto w-fit justify-items-center md:justify-items-start"
+                class="project-grid py-2 mx-auto w-fit justify-items-center md:justify-items-start"
                 grid="~ cols-1 md:cols-2 lg:cols-3 gap-x-8 gap-y-4"
             >
                 <a

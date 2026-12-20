@@ -92,7 +92,7 @@ function slug(name: string) {
             No papers found matching your criteria.
         </div>
 
-        <div v-for="key in Object.keys(filteredPapers)" :key="key" class="mb-10">
+        <div v-for="key in Object.keys(filteredPapers)" :key="key" class="mb-10 last:mb-0">
             <div
                 :id="slug(key)"
                 select-none
@@ -134,7 +134,7 @@ function slug(name: string) {
                 </span>
             </div>
 
-            <div class="flex flex-col items-center md:items-start gap-1 py-2 mb-8 mx-auto w-fit">
+            <div class="flex flex-col items-center md:items-start gap-1 py-2 mx-auto w-fit">
                 <a
                     v-for="(item, idx) in filteredPapers[key]"
                     :key="idx"

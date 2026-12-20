@@ -5,8 +5,8 @@ import { Content, frontmatter } from '../contents/about.md';
 export const prerender = true;
 ---
 
-<Layout title="Handaru Daniswara – Software Engineer, Researcher & Developer" description="Handaru Daniswara Al Fatih (daniswastaken) — software engineer and researcher building projects used by 200K+ users, publishing papers, and writing about code.">
-    <main class="max-w-65ch mx-auto px-6 pt-24 pb-20">
+<Layout title="Handaru Daniswara – Software Engineer, Researcher & Developer" description="Handaru Daniswara Al Fatih (daniswastaken) — software engineer and researcher building projects used by 400K+ users, publishing papers, and writing about code.">
+    <main class="max-w-65ch mx-auto px-6 pt-24">
         <AboutComponent 
             mainTitle={frontmatter.mainTitle} 
             backgroundTitle={frontmatter.backgroundTitle} 
@@ -55,6 +55,9 @@ export const prerender = true;
     /* Special writing styles */
     .prose p {
         margin-bottom: 1.5rem;
+    }
+    .prose > :last-child {
+        margin-bottom: 0;
     }
     /* Special styles for bold, inline code, underline */
     .prose strong, .prose b, .prose code, .prose u {
